@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ollama 心语助手</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow"></div>
+    <div class="chat-shell">
+      <header class="chat-header">
+        <div class="header-text">
+          <h1>心语</h1>
+          <p>连接你的 Ollama 大模型，随时分享心情与灵感 ✨</p>
+        </div>
+        <div class="model-select">
+          <label for="model">模型</label>
+          <select id="model">
+            <option value="llama3">llama3</option>
+            <option value="llama2">llama2</option>
+            <option value="mistral">mistral</option>
+          </select>
+        </div>
+      </header>
+
+      <section class="connection-panel">
+        <div>
+          <label for="endpoint">Ollama 地址</label>
+          <input type="text" id="endpoint" value="http://localhost:11434" />
+        </div>
+        <button id="save-endpoint">保存</button>
+      </section>
+
+      <main id="chat-area" aria-live="polite"></main>
+
+      <form id="chat-form">
+        <textarea
+          id="chat-input"
+          rows="2"
+          placeholder="写下今天的小心事，按 Enter 发送"
+        ></textarea>
+        <div class="form-actions">
+          <button type="button" id="clear-chat">清空</button>
+          <button type="submit">发送</button>
+        </div>
+      </form>
+    </div>
+
+    <template id="message-template">
+      <article class="message">
+        <div class="avatar"></div>
+        <div>
+          <header></header>
+          <p></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
